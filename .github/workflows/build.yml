@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
@@ -55,7 +55,7 @@ jobs:
           TEAM_ID: ${{ secrets.TEAM_ID }}
         run: |
           set -e
-          python3 gen_export_options.py "com.yg.calite" "$TEAM_ID" "ad-hoc" ""
+          python3 gen_export_options.py "app.ursaminor4185.leo8046" "$TEAM_ID" "ad-hoc" ""
           xcodebuild archive \
             -project CaLite.xcodeproj -scheme CaLite -configuration Release \
             -sdk iphoneos -archivePath "$PWD/build/CaLite.xcarchive" \
@@ -66,7 +66,7 @@ jobs:
       - name: Build unsigned
         if: steps.sign.outputs.signed == 'false'
         run: |
-          set -e
+          set -eo pipefail
           xcodebuild -project CaLite.xcodeproj -scheme CaLite -configuration Release \
             -sdk iphoneos -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | tail -40
